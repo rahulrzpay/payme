@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Study Notes Payment</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body style="text-align:center; margin-top:50px;">
+  <h2>Pay to Access Study Notes</h2>
+  <button id="payBtn" style="padding:10px 20px; font-size:18px;">Pay Now</button>
+
+  <script>
+    document.getElementById('payBtn').onclick = function(e){
+      var options = {
+        "key": "razorpay.me/@rahulkumar8718", // Replace with your Razorpay Key ID
+        "amount": 19900, // 
+        "currency": "INR",
+        "name": "My Study Notes",
+        "description": "Access to study materials",
+        "handler": function (response){
+            // After successful payment → Redirect to your study link
+            window.location.href = "https://sites.google.com/view/9notes/home";
+        },
+        "prefill": {
+            "name": "RAHUL KUMAR",
+            "email": "rahulkummar@gmail.com",
+            "contact": "8002639989"
+        },
+        "theme": {
+            "color": "#3399cc"
+        }
+      };
+      var rzp1 = new Razorpay(options);
+      rzp1.open();
+      e.preventDefault();
+    }
+  </script>
+</body>
+</html>
